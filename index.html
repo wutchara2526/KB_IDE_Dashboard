@@ -21,11 +21,19 @@ header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var
 .hb{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;height:36px;min-width:36px;padding:0 10px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;flex:none}
 .hb.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .hb svg{width:18px;height:18px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-flow:dense;gap:12px;padding:14px;max-width:1300px;margin:0 auto}
-@media(max-width:420px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}}
+#main{max-width:1300px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-flow:dense;gap:12px;padding:14px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}}
+.dev+.dev{border-top:1px solid var(--line)}
+.dh{display:flex;align-items:center;gap:8px;padding:14px 16px 0;min-width:0}
+.dh b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.dh small{flex:1;min-width:0;color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dempty{color:var(--mute);font-size:13px;padding:10px 16px 14px;line-height:1.7}
+.dempty:empty{display:none}
 .card{background:var(--card);border-radius:var(--r);padding:12px 14px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:150px;position:relative;border:1px solid var(--line);min-width:0;transition:box-shadow .15s}
 .card.sz-m{grid-column:span 2}.card.sz-l{grid-column:1/-1}
 .card.k-chart,.card.k-map{min-height:260px}
+.card.k-value,.card.k-labeled{min-height:104px}.card.k-vslider{min-height:260px}
 .top{display:flex;align-items:center;gap:6px;min-height:22px}
 .lbl{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pin{font-size:10px;color:var(--mute);opacity:.7;background:var(--card2);border-radius:6px;padding:1px 6px}
@@ -61,6 +69,31 @@ canvas.ch{width:100%;height:100%;min-height:170px;display:block}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--c);cursor:pointer}
 .sl input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--c);cursor:pointer}
 .slr{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}
+.vd{font-size:30px;font-weight:800;text-align:center;word-break:break-all;line-height:1.15}.vd small{font-size:14px;color:var(--mute);font-weight:600;margin-left:3px}
+.lv{font-size:21px;font-weight:700;text-align:center;word-break:break-word;line-height:1.35}
+.bb{display:block;width:100%;min-height:84px;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;border:2px solid var(--c);background:transparent;color:var(--c);user-select:none;-webkit-user-select:none;touch-action:none;transition:background .12s,color .12s,transform .08s;padding:8px;word-break:break-word}
+.bb.on{background:var(--c);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.bb:active{transform:scale(.97)}
+.vs{display:flex;flex-direction:column;align-items:center;gap:10px}
+.vsv{font-size:24px;font-weight:800}
+.vtrack{position:relative;width:14px;height:150px;border-radius:7px;background:var(--track);cursor:pointer;touch-action:none}
+.vtrack::before{content:"";position:absolute;top:-10px;bottom:-10px;left:-22px;right:-22px}
+.vfill{position:absolute;left:0;right:0;bottom:0;border-radius:7px;background:var(--c);pointer-events:none}
+.vthumb{position:absolute;left:50%;width:26px;height:26px;margin:13px 0 0 -13px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+.vsr{font-size:11px;color:var(--mute)}
+.tm{display:flex;flex-direction:column;gap:8px}
+.tmr{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:800;font-size:18px}
+.tdot{width:14px;height:14px;border-radius:50%;background:var(--track);flex:none;transition:.2s}
+.ttg{font-size:11px;color:var(--mute);font-weight:600}
+.tsch{text-align:center;font-size:13px;color:var(--mute);line-height:1.4}
+.tcd{text-align:center;font-size:20px;font-weight:800;color:var(--c)}.tcd:empty{display:none}
+.tbt{display:flex;gap:6px}.tbt .sbtn{flex:1;padding:8px 4px}
+.twarn{font-size:11px;color:#ff9f1c;text-align:center}.twarn:empty{display:none}
+.days{display:flex;gap:5px}.days button{flex:1;min-width:0;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-size:13px}
+.days button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chips .sbtn{padding:9px 12px;font-size:13px}
+[data-theme=dark] input{color-scheme:dark}
+#saved .it input{width:18px;height:18px;flex:none}
 #empty{text-align:center;color:var(--mute);padding:50px 16px;line-height:1.8}
 #editbar{display:none;position:sticky;bottom:0;z-index:15;background:var(--hdr);border-top:1px solid var(--line);padding:10px 14px;gap:8px;justify-content:center;flex-wrap:wrap}
 .editing #editbar{display:flex}
@@ -106,9 +139,9 @@ footer{text-align:center;font-size:11px;color:var(--mute);padding:18px}
 
 <section id="setup" hidden>
   <h2>เชื่อมต่ออุปกรณ์ผ่านอินเทอร์เน็ต</h2>
-  <div class="sub">ใส่ device key ให้ตรงกับบล็อก "start Dashboard via internet"</div>
-  <label class="f">Device key</label>
-  <input class="i" id="fKey" placeholder="room1-somchai-7f3a" autocomplete="off">
+  <div class="sub">ใส่ device key ให้ตรงกับบล็อก "start Dashboard via internet / own MQTT server"</div>
+  <label class="f">Device key (ดูหลายบอร์ดในหน้าเดียว: ใส่หลาย key คั่นด้วยจุลภาค , )</label>
+  <input class="i" id="fKey" placeholder="room1-somchai-7f3a หรือ room1-a, room1-b" autocomplete="off">
   <label class="f">Server (MQTT)</label>
   <select class="i" id="fBroker">
     <option value="hivemq">HiveMQ (broker.hivemq.com)</option>
@@ -118,7 +151,7 @@ footer{text-align:center;font-size:11px;color:var(--mute);padding:18px}
   </select>
   <div id="fCustom" hidden>
     <label class="f">WebSocket URL ของ server</label>
-    <input class="i" id="fUrl" placeholder="wss://xxxx.s1.eu.hivemq.cloud:8884/mqtt">
+    <input class="i" id="fUrl" placeholder="wss://xxxx.emqxsl.com:8084/mqtt">
     <div class="row">
       <div><label class="f">Username</label><input class="i" id="fUser" autocomplete="off"></div>
       <div><label class="f">Password</label><input class="i" id="fPass" type="password" autocomplete="off"></div>
@@ -126,12 +159,13 @@ footer{text-align:center;font-size:11px;color:var(--mute);padding:18px}
   </div>
   <button class="btn pri" id="btnGo" style="width:100%;margin-top:14px">เชื่อมต่อ</button>
   <div id="saved"></div>
-  <div class="hint">• อุปกรณ์ที่เคยเปิดจะถูกจำไว้ กดเพื่อสลับดูได้ทันที<br>
-  • แชร์ลิงก์ได้ เช่น <code>…/dashboard.html#key=room1-somchai-7f3a</code><br>
+  <button class="btn" id="btnCombine" style="width:100%;margin-top:8px" hidden>เปิดรวมในหน้าเดียว</button>
+  <div class="hint">• อุปกรณ์ที่เคยเปิดจะถูกจำไว้ กดเพื่อสลับดูได้ทันที หรือติ๊ก ☑ หลายอันแล้วกด "เปิดรวมในหน้าเดียว"<br>
+  • แชร์ลิงก์ได้ เช่น <code>…/#key=room1-a</code> หรือหลายบอร์ด <code>…/#key=room1-a,room1-b</code><br>
   • server สาธารณะ: ใครรู้ device key ก็ดูและสั่งงานได้ ควรตั้ง key ให้เดายาก</div>
 </section>
 
-<main id="grid"></main>
+<main id="main"></main>
 <div id="empty" hidden></div>
 <div id="editbar">
   <button class="btn" id="btnPage">⚙ ตั้งค่าหน้า</button>
@@ -147,40 +181,76 @@ footer{text-align:center;font-size:11px;color:var(--mute);padding:18px}
 var $ = function (id) { return document.getElementById(id); };
 var BROKERS = { hivemq: "wss://broker.hivemq.com:8884/mqtt", emqx: "wss://broker.emqx.io:8084/mqtt", mosquitto: "wss://test.mosquitto.org:8081/mqtt" };
 var PALETTE = ["#23c48e", "#04c0f8", "#3d7ff5", "#8a63f7", "#e84393", "#ff5252", "#ff9f1c", "#f5c518", "#1abc9c", "#95a5a6"];
-var KIND_COLOR = { number: "#04c0f8", gauge: "#23c48e", chart: "#04c0f8", led: "#23c48e", text: "#8a63f7", map: "#ff9f1c", "switch": "#23c48e", button: "#3d7ff5", slider: "#8a63f7" };
+var KIND_COLOR = { number: "#04c0f8", gauge: "#23c48e", chart: "#04c0f8", led: "#23c48e", text: "#8a63f7", map: "#ff9f1c", "switch": "#23c48e", button: "#3d7ff5", slider: "#8a63f7",
+  value: "#04c0f8", labeled: "#23c48e", bpush: "#3d7ff5", bswitch: "#23c48e", vslider: "#8a63f7", timer: "#ff9f1c" };
 var KIND_SIZE = { chart: "m", map: "m" };
-var KIND_NAME = { number: "ตัวเลข", gauge: "เกจ", chart: "กราฟ", led: "LED", text: "ข้อความ", map: "แผนที่ GPS", "switch": "สวิตช์", button: "ปุ่มกด", slider: "Slider" };
+var KIND_NAME = { number: "ตัวเลข", gauge: "เกจ", chart: "กราฟ", led: "LED", text: "ข้อความ", map: "แผนที่ GPS", "switch": "สวิตช์", button: "ปุ่มกด", slider: "Slider",
+  value: "ค่าตัวเลข (เล็ก)", labeled: "ค่าพร้อมข้อความ", bpush: "ปุ่มใหญ่ (กดค้าง)", bswitch: "ปุ่มใหญ่ (กดติด-ดับ)", vslider: "Slider แนวตั้ง", timer: "ตั้งเวลา" };
+var CONTROLS = { "switch": 1, button: 1, slider: 1, bpush: 1, bswitch: 1, vslider: 1, timer: 1 };
+var DAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 var LS = {
   get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function cleanKey(k) { return String(k || "").trim().replace(/[\/#+\s]/g, "_"); }
+function splitKeys(s) { var out = []; String(s || "").split(",").forEach(function (k) { k = cleanKey(k); if (k && out.indexOf(k) < 0) out.push(k); }); return out.slice(0, 12); }
 function fmt(v) {
   if (v === undefined || v === null) return "--";
   var n = Number(v);
   if (v === "" || isNaN(n)) return v === "" ? "--" : String(v);
   return String(Math.round(n * 100) / 100);
 }
+function isOn(x) { var n = Number(x); return x !== undefined && x !== null && x !== "" && (!isNaN(n) ? n !== 0 : (x === "on" || x === "true")); }
+function hhmm(m) { m = Number(m) || 0; return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + m % 60).slice(-2); }
+function mmss(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + x).slice(-2); }
+function daysText(mask) {
+  if (mask === 127) return "ทุกวัน"; if (mask === 62) return "จ-ศ"; if (mask === 65) return "ส-อา"; if (!mask) return "ไม่ได้เลือกวัน";
+  return DAYS.filter(function (d, i) { return mask >> i & 1; }).join(" ");
+}
 function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
 function setStatus(state, text) { $("dot").className = "dot" + (state === 1 ? " on" : state === 0 ? " off" : ""); $("stxt").textContent = text; }
 function hexA(hex, a) { var n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; }
+function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
 
 // ======================= state =======================
-var cfg = null, cfgStr = "", layout = { v: 1 }, draft = null, editing = false;
-var widgets = [], byPin = {}, values = {}, hist = {}, transport = null, holdUntil = {};
+// one Device per board; the page shows one board, or several boards (cloud) in sections
+function Device(key) {
+  this.key = key; this.cfg = null; this.cfgStr = ""; this.layout = { v: 1 }; this.draft = null;
+  this.values = {}; this.hist = {}; this.hold = {}; this.widgets = []; this.byPin = {};
+  this.st = -1; this.stTxt = "รอข้อมูลจากอุปกรณ์..."; this.sec = null; this.grid = null; this.cacheKey = "";
+}
+var devices = [], multi = false, editing = false, transport = null, conn = null;
+var group = {}, gdraft = null, groupKey = "";
 function wid(w) { return w.p + "|" + w.k + "|" + w.l; }
-function opt(w) {
-  var L = (editing ? draft : layout) || {}, o = (L.w && L.w[wid(w)]) || {};
+function devL(d) { return (editing ? d.draft : d.layout) || {}; }
+function opt(d, w) {
+  var L = devL(d), o = (L.w && L.w[wid(w)]) || {};
   return { c: o.c || KIND_COLOR[w.k] || "#23c48e", s: o.s || KIND_SIZE[w.k] || "s", h: !!o.h, l: o.l || w.l || ("V" + w.p) };
 }
-function curLayout() { return editing ? draft : layout; }
+function devTitle(d) { return devL(d).title || (d.cfg && d.cfg.t) || d.key; }
+function pageL() { return multi ? ((editing ? gdraft : group) || {}) : (devices[0] ? devL(devices[0]) : {}); }
 function applyTheme() {
-  var L = curLayout() || {};
+  var L = pageL();
   document.documentElement.setAttribute("data-theme", L.theme === "light" ? "light" : "dark");
   document.querySelector('meta[name=theme-color]').content = L.theme === "light" ? "#ffffff" : "#0b121b";
-  var t = L.title || (cfg && cfg.t) || "KB Dashboard";
+  var t = multi ? (L.title || ("รวม " + devices.length + " อุปกรณ์")) : (L.title || (devices[0] && devices[0].cfg && devices[0].cfg.t) || "KB Dashboard");
   $("title").textContent = t; document.title = t;
+}
+function setDevStatus(d, st, txt) { d.st = st; d.stTxt = txt; updateStatus(); }
+function updateStatus() {
+  if (conn) { setStatus(conn.st, conn.txt); }
+  else if (!multi) { if (devices[0]) setStatus(devices[0].st, devices[0].stTxt); }
+  else {
+    var on = devices.filter(function (d) { return d.st === 1; }).length;
+    setStatus(on ? 1 : (devices.some(function (d) { return d.st === 0; }) ? 0 : -1), "ออนไลน์ " + on + "/" + devices.length + " อุปกรณ์");
+  }
+  devices.forEach(function (d) {
+    if (!d.sec) return;
+    var dot = d.sec.querySelector(".dh .dot"), s = d.sec.querySelector(".dh small");
+    if (dot) dot.className = "dot" + (d.st === 1 ? " on" : d.st === 0 ? " off" : "");
+    if (s) s.textContent = d.key + " · " + (d.st === 1 ? "ออนไลน์" : d.st === 0 ? "ออฟไลน์ (ค่าล่าสุด)" : "รอข้อมูล");
+  });
 }
 
 // ======================= widgets =======================
@@ -197,6 +267,18 @@ function arcPath(frac) {
   var a0 = 150 * Math.PI / 180, a1 = (150 + 240 * frac) * Math.PI / 180;
   var x0 = GC.x + GC.r * Math.cos(a0), y0 = GC.y + GC.r * Math.sin(a0), x1 = GC.x + GC.r * Math.cos(a1), y1 = GC.y + GC.r * Math.sin(a1);
   return "M" + x0.toFixed(2) + " " + y0.toFixed(2) + " A" + GC.r + " " + GC.r + " 0 " + (240 * frac > 180 ? 1 : 0) + " 1 " + x1.toFixed(2) + " " + y1.toFixed(2);
+}
+function rangeOf(w) { var mn = Number(w.a), mx = Number(w.b), st = Number(w.s) || 1; if (!(mx > mn)) { mn = 0; mx = 100; } return { mn: mn, mx: mx, st: st }; }
+function labelText(tpl, x) {
+  var has = false;
+  var out = String(tpl || "").replace(/\/pin(?:\.(#{1,3}|\d))?\//g, function (m, dec) {
+    has = true;
+    var n = Number(x);
+    if (x === undefined || x === "" || isNaN(n)) return x === undefined || x === "" ? "--" : String(x);
+    if (!dec) return fmt(x);
+    return n.toFixed(/^\d$/.test(dec) ? Number(dec) : dec.length);
+  });
+  return has ? out : (fmt(x) + (tpl ? " " + tpl : ""));
 }
 
 function makeCard(w, o) {
@@ -216,14 +298,24 @@ var MAKERS = {
     var v = b.querySelector(".v");
     return { set: function (x) { v.textContent = fmt(x); } };
   },
+  value: function (w, o, b) {
+    b.innerHTML = '<div class="vd"><span class="v" style="color:' + o.c + '">--</span><small>' + esc(w.u || "") + "</small></div>";
+    var v = b.querySelector(".v");
+    return { set: function (x) { v.textContent = fmt(x); } };
+  },
+  labeled: function (w, o, b) {
+    b.innerHTML = '<div class="lv" style="color:' + o.c + '"></div>';
+    var t = b.querySelector(".lv");
+    t.textContent = labelText(w.u, undefined);
+    return { set: function (x) { t.textContent = labelText(w.u, x); } };
+  },
   text: function (w, o, b) {
     b.innerHTML = '<div class="txt" style="color:' + o.c + '">--</div>';
     var t = b.querySelector(".txt");
     return { set: function (x) { t.textContent = (x === undefined || x === "") ? "--" : String(x) + (w.u ? " " + w.u : ""); } };
   },
   gauge: function (w, o, b) {
-    var mn = Number(w.a), mx = Number(w.b);
-    if (!(mx > mn)) { mn = 0; mx = 100; }
+    var r = rangeOf(w), mn = r.mn, mx = r.mx;
     b.innerHTML = '<svg class="g" viewBox="0 0 200 152"><path d="' + arcPath(1) + '" fill="none" stroke="var(--track)" stroke-width="18" stroke-linecap="round"/>' +
       '<path class="ga" d="" fill="none" stroke="' + o.c + '" stroke-width="18" stroke-linecap="round"/>' +
       '<text class="gv" x="100" y="98" text-anchor="middle" font-size="34" font-weight="800" fill="var(--ink)">--</text>' +
@@ -238,7 +330,7 @@ var MAKERS = {
     var l = b.querySelector(".led"), t = b.querySelector(".ledt");
     return {
       set: function (x) {
-        var n = Number(x), on = !isNaN(n) && x !== "" ? n !== 0 : (x === "on" || x === "true");
+        var on = isOn(x);
         l.style.background = on ? o.c : ""; l.style.boxShadow = on ? "0 0 22px " + hexA(o.c, .7) : "";
         t.textContent = on ? "เปิด" : "ปิด";
       }
@@ -320,25 +412,26 @@ var MAKERS = {
       draw: function () { if (map) map.invalidateSize(); }
     };
   },
-  "switch": function (w, o, b) {
+  "switch": function (w, o, b, d) {
     b.innerHTML = '<button class="sw" aria-label="switch"></button><div class="swt">OFF</div>';
     var s = b.querySelector(".sw"), t = b.querySelector(".swt");
     function show(on) { s.classList.toggle("on", on); s.style.background = on ? o.c : ""; t.textContent = on ? "ON" : "OFF"; t.style.color = on ? o.c : ""; }
-    s.onclick = function () { var on = !s.classList.contains("on"); show(on); userSet(w.p, on ? 1 : 0); };
-    return { set: function (x) { show(x !== undefined && x !== "" && Number(x) !== 0); } };
+    s.onclick = function () { var on = !s.classList.contains("on"); show(on); userSet(d, w.p, on ? 1 : 0); };
+    return { set: function (x) { show(isOn(x)); } };
   },
-  button: function (w, o, b) {
+  button: function (w, o, b, d) {
     b.innerHTML = '<button class="pb" style="background:' + o.c + '">' + esc(w.u || "กด") + "</button>";
     var p = b.querySelector(".pb"), down = false;
-    function press(e) { e.preventDefault(); if (down) return; down = true; p.classList.add("on"); userSet(w.p, 1); }
-    function release() { if (!down) return; down = false; p.classList.remove("on"); userSet(w.p, 0); }
+    function press(e) { e.preventDefault(); if (down) return; down = true; p.classList.add("on"); userSet(d, w.p, 1); }
+    function release() { if (!down) return; down = false; p.classList.remove("on"); userSet(d, w.p, 0); }
     p.addEventListener("pointerdown", press);
     ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { p.addEventListener(ev, release); });
     return { set: function () {} };
   },
-  slider: function (w, o, b) {
-    var mn = Number(w.a), mx = Number(w.b), st = Number(w.s) || 1;
-    if (!(mx > mn)) { mn = 0; mx = 100; }
+  bpush: function (w, o, b, d) { return bigButton(w, o, b, d, true); },
+  bswitch: function (w, o, b, d) { return bigButton(w, o, b, d, false); },
+  slider: function (w, o, b, d) {
+    var r0 = rangeOf(w), mn = r0.mn, mx = r0.mx, st = r0.st;
     b.innerHTML = '<div class="sl"><div class="slv" style="color:' + o.c + '">--</div><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + mn + '"><div class="slr"><span>' + fmt(mn) + "</span><span>" + fmt(mx) + "</span></div></div>";
     var r = b.querySelector("input"), v = b.querySelector(".slv"), timer = null;
     function paint(x) {
@@ -347,14 +440,91 @@ var MAKERS = {
       r.style.background = "linear-gradient(90deg," + o.c + " " + f + "%,var(--track) " + f + "%)";
     }
     r.addEventListener("input", function () {
-      paint(r.value); holdUntil[w.p] = Date.now() + 1500;
-      if (!timer) timer = setTimeout(function () { timer = null; userSet(w.p, r.value); }, 250);
+      paint(r.value); d.hold[w.p] = Date.now() + 1500;
+      if (!timer) timer = setTimeout(function () { timer = null; userSet(d, w.p, r.value); }, 250);
     });
-    r.addEventListener("change", function () { clearTimeout(timer); timer = null; userSet(w.p, r.value); });
+    r.addEventListener("change", function () { clearTimeout(timer); timer = null; userSet(d, w.p, r.value); });
     paint(mn);
     return { set: function (x) { if (x === undefined || x === "") return; r.value = x; paint(x); } };
+  },
+  vslider: function (w, o, b, d) {
+    var r0 = rangeOf(w), mn = r0.mn, mx = r0.mx, st = r0.st, cur = mn, timer = null;
+    b.innerHTML = '<div class="vs"><div class="vsv" style="color:' + o.c + '">--</div><div class="vtrack" role="slider" tabindex="0" aria-valuemin="' + mn + '" aria-valuemax="' + mx + '"><div class="vfill"></div><div class="vthumb"></div></div><div class="vsr">' + fmt(mn) + " – " + fmt(mx) + (w.u ? " " + esc(w.u) : "") + "</div></div>";
+    var tr = b.querySelector(".vtrack"), fill = b.querySelector(".vfill"), th = b.querySelector(".vthumb"), v = b.querySelector(".vsv");
+    function snap(x) { x = Math.round((x - mn) / st) * st + mn; x = Math.max(mn, Math.min(mx, x)); return Number(x.toFixed(6)); }
+    function paint(x) {
+      cur = x; var f = (x - mn) / (mx - mn);
+      fill.style.height = (f * 100) + "%"; th.style.top = ((1 - f) * 100) + "%"; th.style.marginTop = "-13px";
+      v.textContent = fmt(x) + (w.u ? " " + w.u : ""); tr.setAttribute("aria-valuenow", x);
+    }
+    function fromY(y) { var rc = tr.getBoundingClientRect(); return snap(mn + (1 - (y - rc.top) / rc.height) * (mx - mn)); }
+    function send(final) {
+      d.hold[w.p] = Date.now() + 1500;
+      if (final) { clearTimeout(timer); timer = null; userSet(d, w.p, cur); return; }
+      if (!timer) timer = setTimeout(function () { timer = null; userSet(d, w.p, cur); }, 250);
+    }
+    tr.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); try { tr.setPointerCapture(e.pointerId); } catch (x) {}
+      paint(fromY(e.clientY)); send(false);
+      function mv(ev) { paint(fromY(ev.clientY)); send(false); }
+      function up() { tr.removeEventListener("pointermove", mv); tr.removeEventListener("pointerup", up); tr.removeEventListener("pointercancel", up); send(true); }
+      tr.addEventListener("pointermove", mv); tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up);
+    });
+    tr.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowUp" || e.key === "ArrowRight") { paint(snap(cur + st)); send(true); e.preventDefault(); }
+      if (e.key === "ArrowDown" || e.key === "ArrowLeft") { paint(snap(cur - st)); send(true); e.preventDefault(); }
+    });
+    paint(mn);
+    return { set: function (x) { var n = Number(x); if (x === undefined || x === "" || isNaN(n)) return; paint(Math.max(mn, Math.min(mx, n))); } };
+  },
+  timer: function (w, o, b, d) {
+    var tgt = Number(w.a) || 0, tz = Number(w.b) || 0, S = null, cdEnd = 0, tgtOn = false;
+    b.innerHTML = '<div class="tm"><div class="tmr"><span class="tdot"></span><span class="tst">ปิด</span><span class="ttg">V' + tgt + '</span></div>' +
+      '<div class="tsch">ยังไม่ได้ตั้งเวลา</div><div class="tcd"></div><div class="twarn"></div>' +
+      '<div class="tbt"><button class="sbtn ts">⏰ ตั้งเวลา</button><button class="sbtn tc">⏱ นับถอยหลัง</button></div></div>';
+    var dot = b.querySelector(".tdot"), tst = b.querySelector(".tst"), sch = b.querySelector(".tsch"), cd = b.querySelector(".tcd"), warn = b.querySelector(".twarn");
+    function showTarget(x) {
+      tgtOn = isOn(x);
+      dot.style.background = tgtOn ? o.c : ""; dot.style.boxShadow = tgtOn ? "0 0 12px " + hexA(o.c, .7) : "";
+      tst.textContent = tgtOn ? "เปิด" : "ปิด"; tst.style.color = tgtOn ? o.c : "";
+    }
+    function tick() {
+      var left = (cdEnd - Date.now()) / 1000;
+      cd.textContent = left > 0 ? "เหลือ " + mmss(left) : "";
+    }
+    b.querySelector(".ts").onclick = function () { timerSchedule(d, w, S || { on: 1080, off: 1320, mask: 127, en: 0 }, tz); };
+    b.querySelector(".tc").onclick = function () { timerCountdown(d, w, cdEnd > Date.now()); };
+    // the timer also listens to the pin it controls
+    (d.byPin[tgt] = d.byPin[tgt] || []).push({ w: { k: "_tgt" }, set: showTarget });
+    if (d.values[tgt] !== undefined) showTarget(d.values[tgt]);
+    return {
+      set: function (x) {
+        var p = String(x || "").split(",").map(Number);
+        if (p.length < 4 || p.some(isNaN)) return;
+        S = { on: p[0], off: p[1], mask: p[2], en: p[3] };
+        cdEnd = p[4] > 0 ? Date.now() + p[4] * 1000 : 0;
+        sch.innerHTML = S.en && S.on !== S.off ? "เปิด <b>" + hhmm(S.on) + "</b> · ปิด <b>" + hhmm(S.off) + "</b><br>" + daysText(S.mask) : "ตั้งเวลารายวัน: ปิดใช้งาน";
+        warn.textContent = S.en && p[5] === 0 ? "บอร์ดยังไม่ได้เวลาจากอินเทอร์เน็ต" : "";
+        tick();
+      },
+      tick: tick
+    };
   }
 };
+function bigButton(w, o, b, d, push) {
+  var parts = String(w.u || "").split("|"), onT = w.u ? parts[0] : "ON", offT = parts.length > 1 ? parts[1] : (w.u ? parts[0] : "OFF");
+  b.innerHTML = '<button class="bb">' + esc(offT) + "</button>";
+  var btn = b.querySelector(".bb"), down = false;
+  function show(on) { btn.classList.toggle("on", on); btn.textContent = on ? onT : offT; }
+  if (push) {
+    btn.addEventListener("pointerdown", function (e) { e.preventDefault(); if (down) return; down = true; show(true); userSet(d, w.p, 1); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { btn.addEventListener(ev, function () { if (!down) return; down = false; show(false); userSet(d, w.p, 0); }); });
+    return { set: function () {} };
+  }
+  btn.onclick = function () { var on = !btn.classList.contains("on"); show(on); userSet(d, w.p, on ? 1 : 0); };
+  return { set: function (x) { show(isOn(x)); } };
+}
+setInterval(function () { devices.forEach(function (d) { d.widgets.forEach(function (o) { if (o.tick) o.tick(); }); }); }, 1000);
 
 var leafletState = 0, leafletWait = [];
 function loadLeaflet(cb) {
@@ -373,94 +543,122 @@ function loadLeaflet(cb) {
 }
 
 // ======================= render =======================
-function orderedWidgets() {
-  var L = curLayout() || {}, list = (cfg && cfg.w) || [], order = L.order || [], out = [], used = {};
+function orderedWidgets(d) {
+  var L = devL(d), list = (d.cfg && d.cfg.w) || [], order = L.order || [], out = [], used = {};
   order.forEach(function (id) { list.forEach(function (w) { if (!used[wid(w)] && wid(w) === id) { out.push(w); used[id] = 1; } }); });
   list.forEach(function (w) { if (!used[wid(w)]) { out.push(w); used[wid(w)] = 1; } });
   return out;
 }
+function buildSections() {
+  var main = $("main"); main.innerHTML = "";
+  document.body.classList.toggle("multi", multi);
+  devices.forEach(function (d) {
+    var sec = document.createElement("section"); sec.className = "dev";
+    sec.innerHTML = (multi ? '<div class="dh"><span class="dot"></span><b></b><small></small><button class="ed dgear" title="ตั้งค่าอุปกรณ์นี้">⚙</button></div>' : "") +
+      '<div class="grid"></div><div class="dempty"></div>';
+    d.sec = sec; d.grid = sec.querySelector(".grid");
+    if (multi) sec.querySelector(".dgear").onclick = function () { devSettings(d); };
+    main.appendChild(sec);
+  });
+  updateStatus();
+}
+function renderDev(d) {
+  var grid = d.grid; if (!grid) return;
+  grid.innerHTML = ""; d.widgets = []; d.byPin = {};
+  if (multi) d.sec.querySelector(".dh b").textContent = devTitle(d);
+  var emp = d.sec.querySelector(".dempty");
+  if (!d.cfg) { emp.innerHTML = multi ? (d.noData ? "ยังไม่พบข้อมูลของ <b>" + esc(d.key) + "</b> · ตรวจว่าบอร์ดเปิดอยู่และ device key ตรงกัน" : "รอข้อมูลจากอุปกรณ์...") : ""; return; }
+  emp.innerHTML = (d.cfg.w && d.cfg.w.length) ? "" : "อุปกรณ์นี้ยังไม่มี widget · เพิ่มบล็อก <b>add display</b> / <b>add control</b> ในโปรแกรม KB IDE";
+  orderedWidgets(d).forEach(function (w) {
+    var o = opt(d, w);
+    if (o.h && !editing) return;
+    var el = makeCard(w, o), obj = (MAKERS[w.k] || MAKERS.number)(w, o, el.querySelector(".body"), d);
+    obj.w = w; obj.el = el; d.widgets.push(obj); (d.byPin[w.p] = d.byPin[w.p] || []).push(obj);
+    el.querySelector(".gear").onclick = function () { widgetSettings(d, w); };
+    el.querySelector(".handle").addEventListener("pointerdown", function (e) { startDrag(d, el, e); });
+    grid.appendChild(el);
+  });
+  // fill values after all widgets exist (timers listen to other pins)
+  Object.keys(d.byPin).forEach(function (p) { if (d.values[p] !== undefined) d.byPin[p].forEach(function (o) { o.set(d.values[p]); }); });
+  d.widgets.forEach(function (obj) { if (obj.hist && d.hist[obj.w.p]) obj.hist(d.hist[obj.w.p]); });
+  requestAnimationFrame(function () { d.widgets.forEach(function (o) { if (o.draw) o.draw(); }); });
+}
 function render() {
   applyTheme();
-  var grid = $("grid"); grid.innerHTML = ""; widgets = []; byPin = {};
-  if (!cfg) return;
-  orderedWidgets().forEach(function (w) {
-    var o = opt(w);
-    if (o.h && !editing) return;
-    var el = makeCard(w, o), obj = (MAKERS[w.k] || MAKERS.number)(w, o, el.querySelector(".body"));
-    obj.w = w; obj.el = el; widgets.push(obj); (byPin[w.p] = byPin[w.p] || []).push(obj);
-    el.querySelector(".gear").onclick = function () { widgetSettings(w); };
-    el.querySelector(".handle").addEventListener("pointerdown", function (e) { startDrag(el, e); });
-    grid.appendChild(el);
-    if (values[w.p] !== undefined) obj.set(values[w.p]);
-    if (obj.hist && hist[w.p]) obj.hist(hist[w.p]);
-  });
-  requestAnimationFrame(function () { widgets.forEach(function (o) { if (o.draw) o.draw(); }); });
-  var none = !(cfg.w && cfg.w.length);
-  $("empty").hidden = !none;
-  if (none) $("empty").innerHTML = "อุปกรณ์นี้ยังไม่มี widget<br>เพิ่มบล็อก <b>add display</b> / <b>add control</b> ในโปรแกรม KB IDE";
-  $("btnEdit").hidden = none;
+  devices.forEach(renderDev);
+  var any = devices.some(function (d) { return d.cfg && d.cfg.w && d.cfg.w.length; });
+  $("btnEdit").hidden = !any;
+  if (!multi && devices[0] && devices[0].cfg) $("empty").hidden = true;
+  updateStatus();
 }
 var rT = null;
-window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(function () { widgets.forEach(function (o) { if (o.draw) o.draw(); }); }, 150); });
+window.addEventListener("resize", function () { clearTimeout(rT); rT = setTimeout(function () { devices.forEach(function (d) { d.widgets.forEach(function (o) { if (o.draw) o.draw(); }); }); }, 150); });
 
-function applyConfig(c) {
+function applyConfig(d, c) {
   var s = JSON.stringify(c);
-  if (s === cfgStr) return;
-  cfgStr = s; cfg = c;
-  if (!editing) render();
+  if (s === d.cfgStr) return;
+  d.cfgStr = s; d.cfg = c;
+  if (!editing) { applyTheme(); renderDev(d); $("btnEdit").hidden = !devices.some(function (x) { return x.cfg && x.cfg.w && x.cfg.w.length; }); $("empty").hidden = true; }
 }
-function applyLayout(s) {
+function applyLayout(d, s) {
   var L;
   try { L = typeof s === "string" ? JSON.parse(s || "{}") : s; } catch (e) { return; }
   if (!L || typeof L !== "object") return;
-  if (JSON.stringify(L) === JSON.stringify(layout)) return;
-  layout = L;
-  if (transport && transport.cacheKey) LS.set("kbd_layout_" + transport.cacheKey, layout);
-  if (!editing) render();
+  if (JSON.stringify(L) === JSON.stringify(d.layout)) return;
+  d.layout = L;
+  if (d.cacheKey) LS.set("kbd_layout_" + d.cacheKey, L);
+  if (!editing) { applyTheme(); renderDev(d); }
 }
-function onValue(p, v) {
-  values[p] = v;
-  if (holdUntil[p] && Date.now() < holdUntil[p]) return;
-  (byPin[p] || []).forEach(function (o) { o.set(v); });
+function onValue(d, p, v) {
+  d.values[p] = v;
+  if (d.hold[p] && Date.now() < d.hold[p]) return;
+  (d.byPin[p] || []).forEach(function (o) { o.set(v); });
 }
-function onHist(p, h) {
+function onHist(d, p, h) {
   if (!h || !h.d) return;
-  h.t = Date.now(); hist[p] = h;
-  (byPin[p] || []).forEach(function (o) { if (o.hist) o.hist(h); });
+  h.t = Date.now(); d.hist[p] = h;
+  (d.byPin[p] || []).forEach(function (o) { if (o.hist) o.hist(h); });
 }
-function userSet(p, v) {
-  holdUntil[p] = Date.now() + 1500;
-  values[p] = String(v);
-  (byPin[p] || []).forEach(function (o) { if (o.w.k !== "switch" && o.w.k !== "slider" && o.w.k !== "button") o.set(String(v)); });
-  if (transport) transport.send(p, String(v));
+function userSet(d, p, v) {
+  d.hold[p] = Date.now() + 1500;
+  d.values[p] = String(v);
+  (d.byPin[p] || []).forEach(function (o) { if (!CONTROLS[o.w.k]) o.set(String(v)); });
+  if (transport) transport.send(d, p, String(v));
 }
 
 // ======================= edit mode =======================
-function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
 function setEditing(on) {
   editing = on;
-  draft = on ? clone(layout) : null;
-  if (draft) { draft.w = draft.w || {}; }
+  devices.forEach(function (d) { d.draft = on ? clone(d.layout) : null; if (d.draft) d.draft.w = d.draft.w || {}; });
+  gdraft = on ? clone(group) : null;
   document.body.classList.toggle("editing", on);
   $("btnEdit").classList.toggle("on", on);
   render();
   if (on) toast("ลาก ⠿ เพื่อย้าย · กด ⚙ เพื่อปรับแต่ง");
 }
-$("btnEdit").onclick = function () { if (editing) setEditing(false); else setEditing(true); };
+function syncOrder(d) { if (d.draft && d.grid) d.draft.order = [].map.call(d.grid.children, function (el) { return el.dataset.id; }); }
+$("btnEdit").onclick = function () { setEditing(!editing); };
 $("btnCancel").onclick = function () { setEditing(false); };
 $("btnSave").onclick = function () {
-  draft.order = [].map.call($("grid").children, function (el) { return el.dataset.id; });
-  draft.v = 1; draft.t = Date.now();
-  layout = draft; setEditing(false);
-  if (transport && transport.cacheKey) LS.set("kbd_layout_" + transport.cacheKey, layout);
-  if (transport && transport.saveLayout) transport.saveLayout(JSON.stringify(layout));
-  else toast("บันทึกในเบราว์เซอร์นี้แล้ว");
+  var n = 0;
+  devices.forEach(function (d) {
+    syncOrder(d);
+    var a = clone(d.draft), b = clone(d.layout), nat = ((d.cfg && d.cfg.w) || []).map(wid);
+    [a, b].forEach(function (x) { delete x.t; delete x.v; if (x.w && !Object.keys(x.w).length) delete x.w; if (!x.order || JSON.stringify(x.order) === JSON.stringify(nat)) delete x.order; });
+    if (JSON.stringify(a) === JSON.stringify(b)) return;
+    d.draft.v = 1; d.draft.t = Date.now();
+    d.layout = d.draft;
+    if (d.cacheKey) LS.set("kbd_layout_" + d.cacheKey, d.layout);
+    if (transport && transport.saveLayout) { transport.saveLayout(d, JSON.stringify(d.layout)); n++; }
+  });
+  if (multi) { group = gdraft; LS.set(groupKey, group); }
+  setEditing(false);
+  if (!n) toast(multi ? "บันทึกแล้ว" : "ไม่มีการเปลี่ยนแปลง");
 };
-function syncOrder() { draft.order = [].map.call($("grid").children, function (el) { return el.dataset.id; }); }
 
-function startDrag(card, e) {
+function startDrag(d, card, e) {
   e.preventDefault();
-  var grid = $("grid"), h = e.currentTarget, scrollT = null, lastY = e.clientY;
+  var grid = d.grid, h = e.currentTarget, scrollT = null, lastY = e.clientY;
   card.classList.add("dragging");
   try { h.setPointerCapture(e.pointerId); } catch (x) {}
   function over(ev) {
@@ -481,8 +679,8 @@ function startDrag(card, e) {
     clearInterval(scrollT);
     card.classList.remove("dragging");
     document.removeEventListener("pointermove", move); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
-    syncOrder();
-    widgets.forEach(function (o) { if (o.draw) o.draw(); });
+    syncOrder(d);
+    d.widgets.forEach(function (o) { if (o.draw) o.draw(); });
   }
   document.addEventListener("pointermove", move); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
 }
@@ -498,11 +696,11 @@ function bindSeg(root, name, cb) {
   var s = root.querySelector('[data-seg="' + name + '"]');
   s.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; [].forEach.call(s.children, function (x) { x.classList.toggle("sel", x === b); }); cb(b.dataset.v); });
 }
-function widgetSettings(w) {
-  syncOrder();
-  var id = wid(w), o = opt(w), cur = { c: o.c, s: o.s, h: o.h, l: (draft.w[id] && draft.w[id].l) || "" };
+function widgetSettings(d, w) {
+  syncOrder(d);
+  var id = wid(w), o = opt(d, w), cur = { c: o.c, s: o.s, h: o.h, l: (d.draft.w[id] && d.draft.w[id].l) || "" };
   openSheet(
-    "<h3>ตั้งค่า widget</h3><div class=\"sub\">" + KIND_NAME[w.k] + " · V" + w.p + " · ชื่อในโปรแกรม: " + esc(w.l || "-") + "</div>" +
+    "<h3>ตั้งค่า widget</h3><div class=\"sub\">" + (KIND_NAME[w.k] || w.k) + " · V" + w.p + " · ชื่อในโปรแกรม: " + esc(w.l || "-") + (multi ? " · " + esc(d.key) : "") + "</div>" +
     '<label class="f">ชื่อที่แสดง</label><input class="i" id="sLbl" placeholder="' + esc(w.l || "V" + w.p) + '" value="' + esc(cur.l) + '">' +
     '<label class="f">สี</label><div class="sw8" id="sCol">' + PALETTE.map(function (c) { return '<button data-c="' + c + '" style="background:' + c + '"' + (c === cur.c ? ' class="sel"' : "") + ' aria-label="' + c + '"></button>'; }).join("") + "</div>" +
     '<label class="f">ขนาด</label>' + segHtml("size", [["s", "เล็ก"], ["m", "กว้าง 2 ช่อง"], ["l", "เต็มแถว"]], cur.s) +
@@ -515,7 +713,7 @@ function widgetSettings(w) {
       });
       bindSeg(r, "size", function (v) { cur.s = v; });
       bindSeg(r, "vis", function (v) { cur.h = v === "1"; });
-      r.querySelector("#sReset").onclick = function () { delete draft.w[id]; closeSheet(); render(); };
+      r.querySelector("#sReset").onclick = function () { delete d.draft.w[id]; closeSheet(); renderDev(d); };
       r.querySelector("#sOk").onclick = function () {
         cur.l = r.querySelector("#sLbl").value.trim();
         var x = {};
@@ -523,30 +721,89 @@ function widgetSettings(w) {
         if (cur.s !== (KIND_SIZE[w.k] || "s")) x.s = cur.s;
         if (cur.h) x.h = 1;
         if (cur.l) x.l = cur.l;
-        if (Object.keys(x).length) draft.w[id] = x; else delete draft.w[id];
-        closeSheet(); render();
+        if (Object.keys(x).length) d.draft.w[id] = x; else delete d.draft.w[id];
+        closeSheet(); renderDev(d);
       };
     });
 }
-$("btnPage").onclick = function () {
-  syncOrder();
-  var th = draft.theme === "light" ? "light" : "dark";
+function devSettings(d) {
+  syncOrder(d);
   openSheet(
-    "<h3>ตั้งค่าหน้า Dashboard</h3><div class=\"sub\">มีผลกับทุกคนที่เปิด Dashboard ของอุปกรณ์นี้ (หลังกดบันทึก)</div>" +
-    '<label class="f">ชื่อหน้า</label><input class="i" id="pTitle" placeholder="' + esc((cfg && cfg.t) || "KB Dashboard") + '" value="' + esc(draft.title || "") + '">' +
-    '<label class="f">ธีม</label>' + segHtml("theme", [["dark", "มืด"], ["light", "สว่าง"]], th) +
-    '<div class="acts"><button class="btn dan" id="pReset">รีเซ็ตเลย์เอาต์ทั้งหมด</button><button class="btn pri" id="pOk">ตกลง</button></div>',
+    "<h3>ตั้งค่าอุปกรณ์</h3><div class=\"sub\">" + esc(d.key) + " · มีผลกับทุกคนที่เปิดอุปกรณ์นี้ (หลังกดบันทึก)</div>" +
+    '<label class="f">ชื่ออุปกรณ์ที่แสดง</label><input class="i" id="dTitle" placeholder="' + esc((d.cfg && d.cfg.t) || d.key) + '" value="' + esc(d.draft.title || "") + '">' +
+    '<div class="acts"><button class="btn dan" id="dReset">รีเซ็ตเลย์เอาต์ของอุปกรณ์นี้</button><button class="btn pri" id="dOk">ตกลง</button></div>',
     function (r) {
-      bindSeg(r, "theme", function (v) { draft.theme = v; applyTheme(); widgets.forEach(function (o) { if (o.draw) o.draw(); }); });
-      r.querySelector("#pReset").onclick = function () { draft = { v: 1, w: {} }; closeSheet(); render(); toast("รีเซ็ตแล้ว กดบันทึกเพื่อใช้งาน"); };
-      r.querySelector("#pOk").onclick = function () { draft.title = r.querySelector("#pTitle").value.trim(); if (!draft.title) delete draft.title; closeSheet(); render(); };
+      r.querySelector("#dReset").onclick = function () { var th = d.draft.theme; d.draft = { v: 1, w: {} }; if (th) d.draft.theme = th; closeSheet(); renderDev(d); toast("รีเซ็ตแล้ว กดบันทึกเพื่อใช้งาน"); };
+      r.querySelector("#dOk").onclick = function () { d.draft.title = r.querySelector("#dTitle").value.trim(); if (!d.draft.title) delete d.draft.title; closeSheet(); renderDev(d); };
+    });
+}
+$("btnPage").onclick = function () {
+  devices.forEach(syncOrder);
+  var P = multi ? gdraft : devices[0].draft, th = P.theme === "light" ? "light" : "dark";
+  var ph = multi ? "รวม " + devices.length + " อุปกรณ์" : ((devices[0].cfg && devices[0].cfg.t) || "KB Dashboard");
+  openSheet(
+    "<h3>ตั้งค่าหน้า Dashboard</h3><div class=\"sub\">" + (multi ? "หน้ารวมหลายอุปกรณ์: ชื่อและธีมนี้จำไว้ในเบราว์เซอร์นี้ (ตั้งชื่อแต่ละบอร์ดได้ที่ ⚙ หัวข้อบอร์ด)" : "มีผลกับทุกคนที่เปิด Dashboard ของอุปกรณ์นี้ (หลังกดบันทึก)") + "</div>" +
+    '<label class="f">ชื่อหน้า</label><input class="i" id="pTitle" placeholder="' + esc(ph) + '" value="' + esc(P.title || "") + '">' +
+    '<label class="f">ธีม</label>' + segHtml("theme", [["dark", "มืด"], ["light", "สว่าง"]], th) +
+    '<div class="acts">' + (multi ? "" : '<button class="btn dan" id="pReset">รีเซ็ตเลย์เอาต์ทั้งหมด</button>') + '<button class="btn pri" id="pOk">ตกลง</button></div>',
+    function (r) {
+      bindSeg(r, "theme", function (v) { P.theme = v; applyTheme(); devices.forEach(function (d) { d.widgets.forEach(function (o) { if (o.draw) o.draw(); }); }); });
+      var rs = r.querySelector("#pReset");
+      if (rs) rs.onclick = function () { devices[0].draft = { v: 1, w: {} }; P = devices[0].draft; closeSheet(); render(); toast("รีเซ็ตแล้ว กดบันทึกเพื่อใช้งาน"); };
+      r.querySelector("#pOk").onclick = function () { P.title = r.querySelector("#pTitle").value.trim(); if (!P.title) delete P.title; closeSheet(); render(); };
     });
 };
 
+// ---------- timer sheets ----------
+function timerSchedule(d, w, S, tz) {
+  var tgt = Number(w.a) || 0, cur = { on: S.on, off: S.off, mask: S.mask, en: S.en ? 1 : 0 };
+  if (!cur.en && cur.on === cur.off) { cur.on = 1080; cur.off = 1320; cur.en = 1; }   // first time: enable by default
+  function dayBtns() { return DAYS.map(function (n, i) { return '<button data-i="' + i + '"' + (cur.mask >> i & 1 ? ' class="sel"' : "") + ">" + n + "</button>"; }).join(""); }
+  openSheet(
+    "<h3>⏰ ตั้งเวลาเปิด-ปิดรายวัน</h3><div class=\"sub\">" + esc(opt(d, w).l) + " · บอร์ดจะสั่ง V" + tgt + " เปิด/ปิดเองตามเวลา แม้ปิดหน้าเว็บ (เวลา UTC" + (tz >= 0 ? "+" : "") + tz + ")</div>" +
+    '<label class="f">การทำงาน</label>' + segHtml("en", [["1", "เปิดใช้งาน"], ["0", "ปิดใช้งาน"]], String(cur.en)) +
+    '<div class="row"><div><label class="f">เวลาเปิด</label><input class="i" type="time" id="tOn" value="' + hhmm(cur.on) + '"></div>' +
+    '<div><label class="f">เวลาปิด</label><input class="i" type="time" id="tOff" value="' + hhmm(cur.off) + '"></div></div>' +
+    '<label class="f">วัน</label><div class="days" id="tDays">' + dayBtns() + "</div>" +
+    '<div class="chips"><button class="sbtn" data-m="127">ทุกวัน</button><button class="sbtn" data-m="62">จ-ศ</button><button class="sbtn" data-m="65">ส-อา</button></div>' +
+    '<div class="hint">ถ้าเวลาปิดน้อยกว่าเวลาเปิด เช่น เปิด 18:00 ปิด 06:00 จะนับข้ามคืนให้เอง · บันทึกแล้วบอร์ดจะปรับสถานะตามเวลาปัจจุบันทันที</div>' +
+    '<div class="acts"><button class="btn" id="tCancel">ยกเลิก</button><button class="btn pri" id="tOk">บันทึกลงบอร์ด</button></div>',
+    function (r) {
+      bindSeg(r, "en", function (v) { cur.en = Number(v); });
+      var days = r.querySelector("#tDays");
+      days.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cur.mask ^= 1 << Number(b.dataset.i); b.classList.toggle("sel"); });
+      [].forEach.call(r.querySelectorAll("[data-m]"), function (b) { b.onclick = function () { cur.mask = Number(b.dataset.m); days.innerHTML = dayBtns(); }; });
+      r.querySelector("#tCancel").onclick = closeSheet;
+      r.querySelector("#tOk").onclick = function () {
+        var p = function (s) { var a = String(s || "").split(":"); return (Number(a[0]) || 0) * 60 + (Number(a[1]) || 0); };
+        var on = p(r.querySelector("#tOn").value), off = p(r.querySelector("#tOff").value);
+        if (cur.en && on === off) { toast("เวลาเปิดและปิดต้องไม่เท่ากัน"); return; }
+        if (cur.en && !cur.mask) { toast("กรุณาเลือกอย่างน้อย 1 วัน"); return; }
+        if (transport) transport.send(d, w.p, "S," + on + "," + off + "," + cur.mask + "," + cur.en);
+        closeSheet(); toast("ส่งการตั้งเวลาไปที่บอร์ดแล้ว");
+      };
+    });
+}
+function timerCountdown(d, w, running) {
+  var tgt = Number(w.a) || 0;
+  openSheet(
+    "<h3>⏱ นับถอยหลัง</h3><div class=\"sub\">" + esc(opt(d, w).l) + " · เปิด V" + tgt + " ทันที แล้วบอร์ดจะปิดให้เองเมื่อครบเวลา</div>" +
+    '<label class="f">เลือกเวลา (นาที)</label><div class="chips" id="cQuick">' + [1, 5, 10, 15, 30, 60, 120].map(function (m) { return '<button class="sbtn" data-s="' + m * 60 + '">' + m + " นาที</button>"; }).join("") + "</div>" +
+    '<div class="row" style="margin-top:8px"><div><label class="f">หรือกำหนดเอง (นาที)</label><input class="i" type="number" id="cMin" min="1" max="1440" placeholder="เช่น 45"></div></div>' +
+    '<div class="acts">' + (running ? '<button class="btn dan" id="cStop">ยกเลิก (ปิดทันที)</button>' : '<button class="btn" id="cClose">ปิด</button>') + '<button class="btn pri" id="cGo">เริ่ม</button></div>',
+    function (r) {
+      function go(sec) { if (!(sec > 0)) { toast("กรุณาใส่จำนวนนาที"); return; } if (transport) transport.send(d, w.p, "C," + Math.round(sec)); closeSheet(); toast("เริ่มนับถอยหลังแล้ว"); }
+      [].forEach.call(r.querySelectorAll("#cQuick button"), function (b) { b.onclick = function () { go(Number(b.dataset.s)); }; });
+      r.querySelector("#cGo").onclick = function () { go(Number(r.querySelector("#cMin").value) * 60); };
+      var st = r.querySelector("#cStop"); if (st) st.onclick = function () { if (transport) transport.send(d, w.p, "C,0"); closeSheet(); toast("ยกเลิกแล้ว"); };
+      var cl = r.querySelector("#cClose"); if (cl) cl.onclick = closeSheet;
+    });
+}
+
 // ======================= local transport (page served by the ESP32) =======================
-function LocalTransport() {
+function LocalTransport(d) {
   var seq = -1, fails = 0, cfgVer = -1, lay = null;
-  this.cacheKey = "local_" + location.host;
+  d.cacheKey = "local_" + location.host;
   function get(url, text) {
     var ctl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
@@ -555,20 +812,20 @@ function LocalTransport() {
   }
   function poll() {
     get("/api/state").then(function (st) {
-      fails = 0; setStatus(1, "ออนไลน์ · ในวง WiFi");
+      fails = 0; if (d.st !== 1) setDevStatus(d, 1, "ออนไลน์ · ในวง WiFi");
       var chain = Promise.resolve();
-      if (st.c !== cfgVer) chain = get("/api/config").then(function (c) { cfgVer = st.c; applyConfig(c); });
-      if (st.l !== undefined && st.l !== lay) chain = chain.then(function () { return get("/api/layout", true).then(function (s) { lay = st.l; applyLayout(s); }); });
+      if (st.c !== cfgVer) chain = get("/api/config").then(function (c) { cfgVer = st.c; applyConfig(d, c); });
+      if (st.l !== undefined && st.l !== lay) chain = chain.then(function () { return get("/api/layout", true).then(function (s) { lay = st.l; applyLayout(d, s); }); });
       return chain.then(function () {
-        Object.keys(st.v || {}).forEach(function (p) { onValue(Number(p), st.v[p]); });
-        if (st.s !== seq) { seq = st.s; return get("/api/hist").then(function (h) { Object.keys(h).forEach(function (p) { onHist(Number(p), h[p]); }); }); }
+        Object.keys(st.v || {}).forEach(function (p) { onValue(d, Number(p), st.v[p]); });
+        if (st.s !== seq) { seq = st.s; return get("/api/hist").then(function (h) { Object.keys(h).forEach(function (p) { onHist(d, Number(p), h[p]); }); }); }
       });
-    }).catch(function () { fails++; if (fails >= 2) setStatus(0, "ติดต่อบอร์ดไม่ได้"); })
+    }).catch(function () { fails++; if (fails >= 2) setDevStatus(d, 0, "ติดต่อบอร์ดไม่ได้"); })
       .then(function () { setTimeout(poll, 1000); });
   }
-  this.start = function () { var c = LS.get("kbd_layout_" + this.cacheKey, null); if (c) applyLayout(c); poll(); };
-  this.send = function (p, v) { fetch("/api/set?p=" + p + "&v=" + encodeURIComponent(v), { cache: "no-store" }).catch(function () {}); };
-  this.saveLayout = function (s) {
+  this.start = function () { var c = LS.get("kbd_layout_" + d.cacheKey, null); if (c) applyLayout(d, c); poll(); };
+  this.send = function (dd, p, v) { fetch("/api/set?p=" + p + "&v=" + encodeURIComponent(v), { cache: "no-store" }).catch(function () {}); };
+  this.saveLayout = function (dd, s) {
     fetch("/api/layout", { method: "POST", headers: { "Content-Type": "text/plain" }, body: s })
       .then(function (r) { if (!r.ok) throw 0; toast("บันทึกลงบอร์ดแล้ว"); })
       .catch(function () { toast("บันทึกลงบอร์ดไม่ได้ (เก็บไว้ในเบราว์เซอร์นี้แทน)"); });
@@ -595,7 +852,7 @@ function MqttWs(url, opts) {
   function handle(type, flags, d) {
     if (type === 2) {
       if (d[1] === 0) { pingT = setInterval(function () { try { packet(0xC0, []); } catch (e) {} }, 20000); self.onconnect(); }
-      else { self.lastError = "server ปฏิเสธการเชื่อมต่อ (code " + d[1] + ")"; ws.close(); }
+      else { self.lastError = d[1] === 4 || d[1] === 5 ? "username / password ไม่ถูกต้อง" : "server ปฏิเสธการเชื่อมต่อ (code " + d[1] + ")"; ws.close(); }
     } else if (type === 3) {
       var tl = (d[0] << 8) | d[1], topic = new TextDecoder().decode(d.subarray(2, 2 + tl)), off = 2 + tl;
       if ((flags >> 1) & 3) off += 2;
@@ -623,37 +880,46 @@ function MqttWs(url, opts) {
   ws.onerror = function () {};
 }
 
-function CloudTransport(conf) {
-  var base = "kbdash/" + conf.key, cli = null, retry = null, devOnline = null, stopped = false, up = false;
-  this.cacheKey = conf.broker + "_" + conf.key;
+// one MQTT connection for every board on the page
+function CloudTransport(conf, devs) {
+  var cli = null, retry = null, stopped = false, up = false, byKey = {};
+  devs.forEach(function (d) { byKey[d.key] = d; d.cacheKey = conf.broker + "_" + d.key; });
+  function base(d) { return "kbdash/" + d.key; }
   function connect() {
     if (stopped) return;
-    setStatus(-1, "กำลังเชื่อมต่อ server...");
+    conn = { st: -1, txt: "กำลังเชื่อมต่อ server..." }; updateStatus();
     var url = conf.broker === "custom" ? conf.url : BROKERS[conf.broker] || BROKERS.hivemq;
     cli = new MqttWs(url, { clientId: "kbdweb-" + Math.random().toString(16).slice(2, 10), username: conf.user, password: conf.pass });
     cli.onconnect = function () {
-      up = true;
-      setStatus(-1, "รอข้อมูลจากอุปกรณ์...");
-      ["/c", "/v/+", "/h/+", "/st", "/l"].forEach(function (t) { cli.subscribe(base + t); });
-      setTimeout(function () { if (!cfg && !stopped) { $("empty").hidden = false; $("empty").innerHTML = "ยังไม่พบข้อมูลของ device key <b>" + esc(conf.key) + "</b><br>ตรวจว่าบอร์ดเปิดอยู่ ต่อเน็ตได้ และ device key / server ตรงกัน"; } }, 6000);
+      up = true; conn = null; updateStatus();
+      devs.forEach(function (d) { ["/c", "/v/+", "/h/+", "/st", "/l"].forEach(function (t) { cli.subscribe(base(d) + t); }); });
+      setTimeout(function () {
+        if (stopped) return;
+        devs.forEach(function (d) {
+          if (d.cfg) return;
+          d.noData = true;
+          if (multi) renderDev(d);
+          else { $("empty").hidden = false; $("empty").innerHTML = "ยังไม่พบข้อมูลของ device key <b>" + esc(d.key) + "</b><br>ตรวจว่าบอร์ดเปิดอยู่ ต่อเน็ตได้ และ device key / server ตรงกัน"; }
+        });
+      }, 6000);
     };
     cli.onmessage = function (t, m) {
-      var sub = t.slice(base.length + 1);
-      if (sub === "c") { try { applyConfig(JSON.parse(m)); } catch (e) {} }
-      else if (sub === "l") applyLayout(m);
-      else if (sub === "st") devOnline = m === "1";
-      else if (sub.indexOf("v/") === 0) onValue(Number(sub.slice(2)), m);
-      else if (sub.indexOf("h/") === 0) { try { onHist(Number(sub.slice(2)), JSON.parse(m)); } catch (e) {} }
-      if (devOnline === true) setStatus(1, "อุปกรณ์ออนไลน์");
-      else if (devOnline === false) setStatus(0, "อุปกรณ์ออฟไลน์ · แสดงค่าล่าสุด");
+      var parts = t.split("/"), d = byKey[parts[1]];
+      if (parts[0] !== "kbdash" || !d) return;
+      var sub = parts.slice(2).join("/");
+      if (sub === "c") { try { applyConfig(d, JSON.parse(m)); } catch (e) {} }
+      else if (sub === "l") applyLayout(d, m);
+      else if (sub === "st") setDevStatus(d, m === "1" ? 1 : 0, m === "1" ? "อุปกรณ์ออนไลน์" : "อุปกรณ์ออฟไลน์ · แสดงค่าล่าสุด");
+      else if (sub.indexOf("v/") === 0) onValue(d, Number(sub.slice(2)), m);
+      else if (sub.indexOf("h/") === 0) { try { onHist(d, Number(sub.slice(2)), JSON.parse(m)); } catch (e) {} }
     };
-    cli.onclose = function (why) { up = false; setStatus(0, why + " · ลองใหม่..."); if (!stopped) retry = setTimeout(connect, 4000); };
+    cli.onclose = function (why) { up = false; conn = { st: 0, txt: why + " · ลองใหม่..." }; updateStatus(); if (!stopped) retry = setTimeout(connect, 4000); };
   }
-  this.start = function () { var c = LS.get("kbd_layout_" + this.cacheKey, null); if (c) applyLayout(c); connect(); };
-  this.stop = function () { stopped = true; clearTimeout(retry); if (cli) cli.close(); };
-  this.send = function (p, v) { if (cli && up) try { cli.publish(base + "/s/" + p, String(v), false); } catch (e) {} };
-  this.saveLayout = function (s) {
-    if (cli && up) { try { cli.publish(base + "/l", s, true); toast("บันทึกแล้ว (ทุกคนที่เปิดจะเห็นเหมือนกัน)"); return; } catch (e) {} }
+  this.start = function () { devs.forEach(function (d) { var c = LS.get("kbd_layout_" + d.cacheKey, null); if (c) applyLayout(d, c); }); connect(); };
+  this.stop = function () { stopped = true; clearTimeout(retry); if (cli) cli.close(); conn = null; };
+  this.send = function (d, p, v) { if (cli && up) try { cli.publish(base(d) + "/s/" + p, String(v), false); } catch (e) {} };
+  this.saveLayout = function (d, s) {
+    if (cli && up) { try { cli.publish(base(d) + "/l", s, true); toast("บันทึกแล้ว (ทุกคนที่เปิดจะเห็นเหมือนกัน)"); return; } catch (e) {} }
     toast("ยังไม่ได้เชื่อมต่อ server (เก็บไว้ในเบราว์เซอร์นี้)");
   };
 }
@@ -665,21 +931,34 @@ function readHash() {
   return o;
 }
 function renderSaved() {
-  var list = LS.get("kbd_devices", []), box = $("saved");
+  var list = LS.get("kbd_devices", []), box = $("saved"), sel = [];
   box.innerHTML = list.length ? '<label class="f">อุปกรณ์ที่เคยเปิด</label>' : "";
+  function upd() { $("btnCombine").hidden = sel.length < 2; $("btnCombine").textContent = "เปิดรวมในหน้าเดียว (" + sel.length + ")"; }
   list.forEach(function (d, i) {
     var it = document.createElement("div"); it.className = "it";
-    it.innerHTML = "<span>" + esc(d.key) + ' <small style="color:var(--mute)">' + esc(d.broker) + '</small></span><button title="ลบ">✕</button>';
+    var ks = splitKeys(d.key);
+    it.innerHTML = '<input type="checkbox" title="เลือกเพื่อเปิดรวม"><span>' + esc(ks.join(" + ")) + (ks.length > 1 ? " <b>(" + ks.length + " บอร์ด)</b>" : "") + ' <small style="color:var(--mute)">' + esc(d.broker) + '</small></span><button title="ลบ">✕</button>';
     it.onclick = function () { startCloud(d); };
+    var cb = it.querySelector("input");
+    cb.onclick = function (e) { e.stopPropagation(); if (cb.checked) sel.push(d); else sel = sel.filter(function (x) { return x !== d; }); upd(); };
     it.querySelector("button").onclick = function (e) { e.stopPropagation(); list.splice(i, 1); LS.set("kbd_devices", list); renderSaved(); };
     box.appendChild(it);
   });
+  $("btnCombine").onclick = function () {
+    if (sel.length < 2) return;
+    var f = sel[0], keys = [];
+    sel.forEach(function (d) { if (d.broker !== f.broker || (d.url || "") !== (f.url || "")) return; splitKeys(d.key).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+    if (keys.length < splitKeys(sel.map(function (d) { return d.key; }).join(",")).length) toast("รวมได้เฉพาะอุปกรณ์ที่ใช้ server เดียวกัน");
+    startCloud({ key: keys.join(","), broker: f.broker, url: f.url || "", user: f.user || "", pass: f.pass || "" });
+  };
+  upd();
 }
 function resetView() {
   if (transport && transport.stop) transport.stop();
-  transport = null; cfg = null; cfgStr = ""; values = {}; hist = {}; layout = { v: 1 };
   if (editing) setEditing(false);
-  $("grid").innerHTML = ""; $("empty").hidden = true; $("btnEdit").hidden = true;
+  transport = null; conn = null; devices = []; multi = false; group = {};
+  $("main").innerHTML = ""; $("empty").hidden = true; $("btnEdit").hidden = true;
+  document.body.classList.remove("multi");
 }
 function showSetup() {
   resetView(); applyTheme();
@@ -687,17 +966,22 @@ function showSetup() {
   renderSaved();
 }
 function startCloud(conf) {
-  conf.key = cleanKey(conf.key);
-  if (!conf.key) { toast("กรุณาใส่ device key"); return; }
+  var keys = splitKeys(conf.key);
+  if (!keys.length) { toast("กรุณาใส่ device key"); return; }
   resetView();
+  conf.key = keys.join(",");
   var list = LS.get("kbd_devices", []).filter(function (d) { return !(d.key === conf.key && d.broker === conf.broker); });
   list.unshift({ key: conf.key, broker: conf.broker, url: conf.url || "", user: conf.user || "", pass: conf.pass || "" });
   LS.set("kbd_devices", list.slice(0, 50));
-  var h = "key=" + encodeURIComponent(conf.key) + (conf.broker !== "hivemq" ? "&b=" + conf.broker : "");
+  var h = "key=" + encodeURIComponent(conf.key).replace(/%2C/g, ",") + (conf.broker !== "hivemq" ? "&b=" + conf.broker : "");
   if (conf.broker === "custom" && conf.url) h += "&url=" + encodeURIComponent(conf.url);
   history.replaceState(null, "", "#" + h);
   $("setup").hidden = true;
-  transport = new CloudTransport(conf); transport.start();
+  devices = keys.map(function (k) { return new Device(k); });
+  multi = devices.length > 1;
+  groupKey = "kbd_group_" + conf.broker + "_" + conf.key; group = multi ? LS.get(groupKey, {}) : {};
+  buildSections(); applyTheme(); render();
+  transport = new CloudTransport(conf, devices); transport.start();
 }
 $("fBroker").onchange = function () { $("fCustom").hidden = this.value !== "custom"; };
 $("btnGo").onclick = function () { startCloud({ key: $("fKey").value, broker: $("fBroker").value, url: $("fUrl").value.trim(), user: $("fUser").value, pass: $("fPass").value }); };
@@ -708,14 +992,21 @@ function startCloudMode() {
   $("btnDev").hidden = false;
   var h = readHash();
   if (h.key) {
-    var saved = LS.get("kbd_devices", []).filter(function (d) { return d.key === cleanKey(h.key); })[0] || {};
-    startCloud({ key: h.key, broker: h.b || saved.broker || "hivemq", url: h.url || saved.url || "", user: saved.user || "", pass: saved.pass || "" });
+    var keyStr = splitKeys(h.key).join(","), all = LS.get("kbd_devices", []);
+    var saved = all.filter(function (d) { return d.key === keyStr; })[0] || all.filter(function (d) { return splitKeys(d.key).indexOf(splitKeys(h.key)[0]) >= 0; })[0] || {};
+    startCloud({ key: keyStr, broker: h.b || saved.broker || "hivemq", url: h.url || saved.url || "", user: saved.user || "", pass: saved.pass || "" });
   } else showSetup();
+}
+function startLocal(c) {
+  devices = [new Device("local")]; multi = false;
+  buildSections();
+  transport = new LocalTransport(devices[0]);
+  applyConfig(devices[0], c); transport.start();
 }
 (function boot() {
   if (location.protocol === "http:" && !/github\.io$/.test(location.hostname)) {
     fetch("/api/config", { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (c) { transport = new LocalTransport(); applyConfig(c); transport.start(); })
+      .then(startLocal)
       .catch(startCloudMode);
   } else startCloudMode();
 })();
